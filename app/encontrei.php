@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="tabela">
             <div class="objeto">
                 <div class="emoji">
-                    <?= renderIcone($objeto['imagemObjeto'], 42) ?>
+                    <?= renderIcone($o['imagemObjeto'], 80) ?>
                 </div>
 
                 <p class="nomeObjeto"><?= htmlspecialchars($objeto['nome']) ?></p>

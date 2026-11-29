@@ -134,7 +134,7 @@ $classeStatus = [
                     ?>
                     <div class="objeto">
                         <div class="emoji">
-                            <?= renderIcone($o['imagemObjeto'], 42) ?>
+                            <?= renderIcone($o['imagemObjeto'], 80) ?>
                         </div>
 
                         <p class="selo selo-<?= $classe ?>"><?= htmlspecialchars($o['status_objeto']) ?></p>

@@ -124,7 +124,7 @@ usort($objetos, fn($a, $b) => $b['idObjeto'] <=> $a['idObjeto']);
                     <?php $classe = $classeStatus[$o['status_objeto']] ?? ''; ?>
                     <div class="objeto">
                         <div class="emoji">
-                            <?= renderIcone($o['imagemObjeto'], 42) ?>
+                            <?= renderIcone($o['imagemObjeto'], 80) ?>
                         </div>
                         <p class="selo selo-<?= $classe ?>"><?= htmlspecialchars($o['status_objeto']) ?></p>
                         <p class="nomeObjeto" ><?= htmlspecialchars($o['nome']) ?></p>
