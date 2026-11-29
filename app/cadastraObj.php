@@ -22,32 +22,7 @@ $statusPermitidos = [
     'encontrado' => 'Encontrado',
 ];
 
-$emojisPermitidos = [
-    '🍫',
-    '🥤',
-    '⌚',
-    '🌂',
-    '⚽',
-    '🛼',
-    '🎮',
-    '🧸',
-    '👓',
-    '🧥',
-    '🧢',
-    '👜',
-    '💄',
-    '💍',
-    '🎧',
-    '📱',
-    '💻',
-    '📷',
-    '📚',
-    '📓',
-    '💳',
-    '🖊️',
-    '🔑',
-    '🔨',
-];
+$iconesPermitidos = array_keys(listaIcones());
 
 // Conta caracteres sem depender da extensão mbstring
 function tamanho(string $texto): int
@@ -73,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = 'Selecione uma categoria válida.';
     } elseif (!isset($statusPermitidos[$status])) {
         $erro = 'Selecione um status válido.';
-    } elseif (!in_array($emoji, $emojisPermitidos, true)) {
+    } elseif (!in_array($emoji, $iconesPermitidos, true)) {
         $erro = 'Selecione um ícone para o objeto.';
     } else {
         $dadosObjeto = [
@@ -149,126 +124,97 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endif; ?>
 
                     <form action="" method="POST" class="formulario">
-                            <div class="grupo-campo">
-                                <div class="linha-titulo">
-                                    <p class="ordem">1.</p>
-                                    <label for="nome">
-                                        <p>Nome do objeto:</p>
-                                    </label>
-                                </div>
-
-                                <input class="resposta" type="text" id="nome" name="nome" required>
-
-
-
-                                <div class="linha-titulo">
-                                    <p class="ordem">2.</p>
-                                    <label for="descricao">
-                                        <p>Descrição do objeto:</p>
-                                    </label>
-                                </div>
-
-                                <input class="resposta" type="text" id="descricao" name="descricao" required>
-
-
-
-                                <div class="linha-titulo">
-                                    <p class="ordem">3.</p>
-                                    <label for="local">
-                                        <p>Local onde foi perdido ou encontrado:</p>
-                                    </label>
-                                </div>
-
-                                <input class="resposta" type="text" id="local" name="local" required>
-
-
-
-                                <div class="linha-titulo">
-                                    <p class="ordem">4.</p>
-                                    <label for="categoria">
-                                        <p>Categoria</p>
-                                    </label>
-
-                                    <select name="categoria" id="categoria" required>
-
-                                        <option value="" disabled selected>Selecione...</option>
-                                        <option value="acessorios">Acessórios</option>
-                                        <option value="bolsas_mochilas">Bolsas e Mochilas</option>
-                                        <option value="documentos">Documentos</option>
-                                        <option value="eletronicos">Eletrônicos</option>
-                                        <option value="roupas">Roupas</option>
-                                        <option value="outros">Outros</option>
-                                    </select>
-                                </div>
-
-                                <div class="linha-titulo">
-                                    <p class="ordem">5.</p>
-                                    <label for="status">
-                                        <p>Status atual:</p>
-                                    </label>
-                                    <select name="status" id="status">
-                                        <option value="perdido">Perdido</option>
-                                        <option value="encontrado">Encontrado</option>
-                                    </select>
-                                </div>
+                        <div class="grupo-campo">
+                            <div class="linha-titulo">
+                                <p class="ordem">1.</p>
+                                <label for="nome">
+                                    <p>Nome do objeto:</p>
+                                </label>
                             </div>
 
-                            <div class="grupo-campo">
-                                <div class="linha-titulo-1">
-                                    <div class="titulo-6">
-                                        <p>6.</p>
-                                        <p>Selecione o ícone do objeto:</p>
-                                    </div>
+                            <input class="resposta" type="text" id="nome" name="nome" required>
 
 
 
-                                    <div class="circulos-container">
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🍫" required>🍫</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🥤">🥤</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="⌚">⌚</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🌂">🌂</label>
-                                        </div>
-
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="⚽">⚽</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🛼">🛼</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🎮">🎮</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🧸">🧸</label>
-                                        </div>
-
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="👓">👓</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🧥">🧥</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🧢">🧢</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="👜">👜</label>
-                                        </div>
-
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="💄">💄</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="💍">💍</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🎧">🎧</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="📱">📱</label>
-                                        </div>
-
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="💻">💻</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="📷">📷</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="📚">📚</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="📓">📓</label>
-                                        </div>
-
-                                        <div class="bloco">
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="💳">💳</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🖊️">🖊️</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🔑">🔑</label>
-                                            <label class="circulo"><input type="radio" name="emoji_escolhido" value="🔨">🔨</label>
-                                        </div>
-                                    </div>
-
-                                </div>
+                            <div class="linha-titulo">
+                                <p class="ordem">2.</p>
+                                <label for="descricao">
+                                    <p>Descrição do objeto:</p>
+                                </label>
                             </div>
-                       
+
+                            <input class="resposta" type="text" id="descricao" name="descricao" required>
+
+
+
+                            <div class="linha-titulo">
+                                <p class="ordem">3.</p>
+                                <label for="local">
+                                    <p>Local onde foi perdido ou encontrado:</p>
+                                </label>
+                            </div>
+
+                            <input class="resposta" type="text" id="local" name="local" required>
+
+
+
+                            <div class="linha-titulo">
+                                <p class="ordem">4.</p>
+                                <label for="categoria">
+                                    <p>Categoria</p>
+                                </label>
+
+                                <select name="categoria" id="categoria" required>
+
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="acessorios">Acessórios</option>
+                                    <option value="bolsas_mochilas">Bolsas e Mochilas</option>
+                                    <option value="documentos">Documentos</option>
+                                    <option value="eletronicos">Eletrônicos</option>
+                                    <option value="roupas">Roupas</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div class="linha-titulo">
+                                <p class="ordem">5.</p>
+                                <label for="status">
+                                    <p>Status atual:</p>
+                                </label>
+                                <select name="status" id="status">
+                                    <option value="perdido">Perdido</option>
+                                    <option value="encontrado">Encontrado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campo">
+                            <div class="linha-titulo-1">
+                                <div class="titulo-6">
+                                    <p>6.</p>
+                                    <p>Selecione o ícone do objeto:</p>
+                                </div>
+
+
+
+                                <div class="circulos-container">
+                                    <?php $primeira = true; ?>
+                                    <?php foreach (array_chunk($iconesPermitidos, 4) as $bloco): ?>
+                                        <div class="bloco">
+                                            <?php foreach ($bloco as $nomeIcone): ?>
+                                                <label class="circulo" title="<?= htmlspecialchars($nomeIcone) ?>">
+                                                    <input type="radio" name="emoji_escolhido" value="<?= htmlspecialchars($nomeIcone) ?>" <?= $primeira ? 'required' : '' ?>>
+                                                    <?= renderIcone($nomeIcone, 28) ?>
+                                                </label>
+                                                <?php $primeira = false; ?>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+
+                            </div>
+                        </div>
+
 
 
 
