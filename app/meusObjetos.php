@@ -163,7 +163,7 @@ $classeStatus = [
                                     </div>
                                 <?php elseif ($achado && $ponto): ?>
                                     <div class="local-retirada">
-                                        <p><strong>Encontrado! Pode retirar em:</strong> <?= htmlspecialchars($ponto['nome']) ?></p>
+                                        <p><strong>Pode retirar em:</strong> <?= htmlspecialchars($ponto['nome']) ?></p>
                                         <p>
                                             <?= htmlspecialchars($ponto['logradouro']) ?>, <?= (int) $ponto['numero'] ?>
                                             - <?= htmlspecialchars($ponto['bairro']) ?>
